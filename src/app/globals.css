@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #FFF4DC;
+  --color-ink: #16181D;
+  --color-muted: #4A4A44;
+  --color-cobalt: #3155FF;
+  --color-cobalt-hover: #2441CC;
+  --color-sage: #A8D5BA;
+  --color-line: #E6D9BC;
+  --color-stone: #A59F94;
+  --color-danger: #B3261E;
+  --pk: #16181D;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-cobalt: var(--color-cobalt);
+  --color-cobalt-hover: var(--color-cobalt-hover);
+  --color-sage: var(--color-sage);
+  --color-line: var(--color-line);
+  --color-stone: var(--color-stone);
+  --color-danger: var(--color-danger);
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Georgia, serif;
+  color: var(--color-ink);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.bg-ink :where(a, button, [tabindex]):focus-visible {
+  outline-color: var(--color-cream);
+}
+
+:where(a, button, input, select, textarea, summary) {
+  transition-property: color, background-color, border-color, outline-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.section-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.measure {
+  max-width: 65ch;
+}
+
+/* Story and No-JS scoping */
+html:not(.js) .site-header {
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.story-root {
+  height: auto;
+}
+
+.story-motion-only,
+.manifesto-motion-only {
+  display: none;
+}
+
+.js .story-nojs,
+.js .manifesto-nojs {
+  display: none;
+}
+
+.js .story-root {
+  height: 1400vh;
+}
+
+.js .manifesto-root {
+  height: 800vh;
+}
+
+.js .story-motion-only,
+.js .manifesto-motion-only {
+  display: block;
+}
+
+.js .story-pinned {
+  height: 100vh;
+  height: 100svh;
+}
+
+.story-hero-block {
+  top: 19%;
+}
+
+.story-stage-block {
+  top: 20%;
+}
+
+.story-panel-top {
+  left: calc(40px * var(--n, 1));
+  top: calc(104px * var(--n, 1));
+}
+
+.story-panel-bottom {
+  right: calc(40px * var(--n, 1));
+  bottom: calc(46px * var(--n, 1));
+}
+
+@media (max-width: 819px) and (max-aspect-ratio: 11/10) {
+  .story-hero-block {
+    top: 15%;
+  }
+
+  .story-stage-block {
+    top: 15%;
+  }
+
+  .story-panel-top {
+    left: 20px;
+    top: 84px;
+  }
+
+  .story-panel-bottom {
+    right: 20px;
+    bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .story-root,
+  .js .manifesto-root {
+    height: auto;
+  }
+}
