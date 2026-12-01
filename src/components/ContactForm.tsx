@@ -116,7 +116,7 @@ export function ContactForm() {
   }
 
   function getFieldClass(hasError: boolean) {
-    return `w-full min-h-[44px] bg-cream text-ink border rounded-[6px] px-3.5 py-2.5 text-base font-body placeholder:text-muted/70 focus:border-ink ${
+    return `w-full min-h-[44px] bg-cream text-ink border rounded-[6px] px-3.5 py-2.5 text-base font-body placeholder:text-muted/70 ${
       hasError ? "border-danger" : "border-line"
     }`;
   }
