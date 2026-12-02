@@ -67,9 +67,9 @@ export const DESKTOP_SCATTER: readonly [number, number, number][] = [
 ];
 
 export const MOBILE_SCATTER: readonly [number, number, number][] = [
-  [0.12, 0.78, -14],
-  [0.5, 0.86, 10],
-  [0.88, 0.76, 14],
-  [0.3, 1.0, -6],
+  [0.18, 0.72, -12],
+  [0.52, 0.79, 8],
+  [0.84, 0.69, 13],
+  [0.24, 0.87, -6],
 ];
 

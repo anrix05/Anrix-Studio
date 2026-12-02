@@ -92,6 +92,7 @@ export function Story() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stageBlockRef = useRef<HTMLDivElement>(null);
   const stageWordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const stageChipRef = useRef<HTMLSpanElement>(null);
   const stageSubRef = useRef<HTMLParagraphElement>(null);
   const stageCtaRef = useRef<HTMLSpanElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -277,7 +278,8 @@ export function Story() {
       if (Math.abs(targetSy - sy) > metrics.H * 1.5) {
         sy = targetSy;
       } else {
-        const syK = 1 - (1 - SCROLL_SMOOTHING) ** (dt / 16.67);
+        const scrollSmooth = metrics.isMobile ? 0.22 : SCROLL_SMOOTHING;
+        const syK = 1 - (1 - scrollSmooth) ** (dt / 16.67);
         sy += (targetSy - sy) * syK;
         if (Math.abs(targetSy - sy) < 0.25) sy = targetSy;
       }
@@ -483,7 +485,8 @@ export function Story() {
           cur.rot = target.rot;
           cur.opacity = target.opacity;
         } else {
-          const w = CARD_INERTIA_BASE + (i % 4) * CARD_INERTIA_STEP;
+          const inertiaBase = metrics.isMobile ? 0.16 : CARD_INERTIA_BASE;
+          const w = inertiaBase + (i % 4) * CARD_INERTIA_STEP;
           const k = 1 - (1 - w) ** (dt / 16.67);
           cur.x += (target.x - cur.x) * k;
           cur.y += (target.y - cur.y) * k;
@@ -517,7 +520,7 @@ export function Story() {
       );
       if (p < STORY_PHASES.stageLabelStart) {
         stageRevealStart = null;
-      } else if (p > STORY_PHASES.stageRevealTrigger && stageRevealStart === null) {
+      } else if (stageRevealStart === null) {
         stageRevealStart = now;
       }
 
@@ -531,6 +534,12 @@ export function Story() {
         el.style.opacity = String(wt);
         el.style.transform = `translate3d(0, ${(1 - wt) * 0.35}em, 0)`;
       });
+      if (stageChipRef.current) {
+        const chipDelay = storyContent.stage.line1BeforeChip.length * 0.11;
+        const ctChip = easeOutCubic(progressRange(srElapsed, chipDelay, chipDelay + 0.55));
+        stageChipRef.current.style.opacity = String(ctChip);
+        stageChipRef.current.style.transform = `translate3d(0, ${(1 - ctChip) * 0.35}em, 0)`;
+      }
       if (stageSubRef.current) {
         const st = easeOutCubic(progressRange(srElapsed, 0.7, 1.2));
         stageSubRef.current.style.opacity = String(st);
@@ -547,7 +556,8 @@ export function Story() {
         progressRange(p, STORY_PHASES.panelStart, STORY_PHASES.panelEnd)
       );
       const panelTarget = allCardsSettled ? rawPanelTarget : 0;
-      const panelK = 1 - (1 - PANEL_SMOOTHING) ** (dt / 16.67);
+      const panelSmooth = metrics.isMobile ? 0.2 : PANEL_SMOOTHING;
+      const panelK = 1 - (1 - panelSmooth) ** (dt / 16.67);
       panelDisplay += (panelTarget - panelDisplay) * panelK;
       if (Math.abs(panelTarget - panelDisplay) < 0.002) panelDisplay = panelTarget;
 
@@ -752,7 +762,7 @@ export function Story() {
       {/* Pinned Stage (100vh / 100svh) */}
       <div
         aria-hidden="true"
-        className="story-motion-only story-pinned sticky top-0 w-full h-screen overflow-hidden bg-cream"
+        className="story-motion-only story-pinned sticky top-0 w-full overflow-hidden bg-cream"
       >
         {/* Cards layer (z 2) */}
         <div className="absolute inset-0 z-[2] pointer-events-none">
@@ -825,7 +835,6 @@ export function Story() {
           className="story-stage-block absolute z-[4] opacity-0 pointer-events-none"
           style={{
             left: "var(--gx, 24px)",
-            maxWidth: "calc(min(1120px, 100vw - 2 * var(--gx, 24px)) * 8 / 12)",
           }}
         >
           <p
@@ -852,7 +861,8 @@ export function Story() {
               );
             })}
             <span
-              className="inline-flex items-center justify-center bg-cream border border-line"
+              ref={stageChipRef}
+              className="inline-flex items-center justify-center bg-cream border border-line opacity-0"
               style={{
                 width: "1.05em",
                 height: "0.92em",

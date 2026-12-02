@@ -186,7 +186,8 @@ export function Manifesto() {
       if (Math.abs(targetSy - sy) > metrics.H * 1.5) {
         sy = targetSy;
       } else {
-        const syK = 1 - (1 - 0.06) ** (dt / 16.67);
+        const sySmooth = metrics.isMobile ? 0.22 : 0.06;
+        const syK = 1 - (1 - sySmooth) ** (dt / 16.67);
         sy += (targetSy - sy) * syK;
         if (Math.abs(targetSy - sy) < 0.25) sy = targetSy;
       }

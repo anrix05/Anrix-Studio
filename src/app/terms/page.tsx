@@ -21,8 +21,7 @@ export default function TermsPage() {
             <p className="section-label">Legal</p>
             <h1>Terms and Conditions</h1>
             <p className="text-muted text-base">
-              {/* TODO: Replace with the actual launch date before going live. */}
-              Last updated: [TODO: Add launch date]
+              Last updated: 02 Dec 2026
             </p>
           </header>
 

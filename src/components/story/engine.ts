@@ -223,7 +223,7 @@ export function getWheelPose(
   const angleDeg = (angleRad * 180) / Math.PI;
   const cx = m.W * 0.5;
   const baseCy = m.isMobile
-    ? Math.min(m.H * 0.76, m.H - m.ch * 0.56)
+    ? Math.min(m.H * 0.72, m.H - m.ch * 0.64)
     : Math.min(m.H * 0.82, m.H - m.ch * 0.56);
   const cy = baseCy + R;
   const x = cx + R * Math.sin(angleRad);

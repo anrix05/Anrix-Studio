@@ -162,7 +162,7 @@ html:not(.js) .site-header {
 
 .js .story-pinned {
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
 }
 
 .story-hero-block {
@@ -171,6 +171,7 @@ html:not(.js) .site-header {
 
 .story-stage-block {
   top: 20%;
+  max-width: calc(min(1120px, 100vw - 2 * var(--gx, 24px)) * 8 / 12);
 }
 
 .story-panel-top {
@@ -184,22 +185,33 @@ html:not(.js) .site-header {
 }
 
 @media (max-width: 819px) and (max-aspect-ratio: 11/10) {
+  .js .story-root {
+    height: 560vh;
+  }
+
+  .js .manifesto-root {
+    height: 320vh;
+  }
+
   .story-hero-block {
     top: 15%;
   }
 
   .story-stage-block {
-    top: 15%;
+    top: 14%;
+    max-width: calc(100vw - 2 * var(--gx, 20px));
   }
 
   .story-panel-top {
     left: 20px;
-    top: 84px;
+    right: 20px;
+    top: 88px;
   }
 
   .story-panel-bottom {
+    left: 20px;
     right: 20px;
-    bottom: 28px;
+    bottom: 32px;
   }
 }
 
